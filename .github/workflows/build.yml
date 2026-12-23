@@ -16,7 +16,11 @@ jobs:
           sudo apt update
           sudo apt install -y git zip unzip autoconf automake autopoint gettext libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
           pip install buildozer setuptools cython==0.29.34
-      - run: yes | buildozer -v android debug
+      - run: |
+          yes | buildozer -v android debug || true
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "platform-tools" "platforms;android-35" "build-tools;35.0.0" || true
+          APP_ANDROID_API=35 APP_ANDROID_SKIP_UPDATE=1 buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: chess-coach-apk
