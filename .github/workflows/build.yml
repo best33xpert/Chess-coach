@@ -14,7 +14,7 @@ jobs:
           java-version: "17"
       - run: |
           sudo apt update
-          sudo apt install -y git zip unzip autoconf automake autopoint gettext libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
+          sudo apt install -y git zip unzip autoconf automake autopoint gettext libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev libltdl-dev
           pip install buildozer setuptools cython==0.29.34
       - run: |
           yes | buildozer -v android debug || true
